@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LASHANI COFFEE | سهیل لشنی</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+ --gold:#d8aa55;
+ --dark:#100e0b;
+ --panel:#1b1813;
+ --cream:#f6ead5;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+ background:var(--dark);
+ color:var(--cream);
+ font-family:'Vazirmatn',sans-serif;
+}
+
+a {text-decoration:none;color:inherit}
+
+header {
+ position:sticky;
+ top:0;
+ z-index:10;
+ background:#100e0bea;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff15;
+ padding:17px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo {
+ color:var(--gold);
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+nav {display:flex;gap:25px;font-size:13px;color:#ddd}
+
+nav a:hover {color:var(--gold)}
+
+.cart {
+ background:var(--gold);
+ color:#16110a;
+ border:0;
+ padding:10px 18px;
+ border-radius:30px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.hero {
+ min-height:570px;
+ padding:90px 8%;
+ display:flex;
+ align-items:center;
+ background:
+ linear-gradient(90deg,#100e0b 5%,#100e0bbd 55%,#100e0b70),
+ url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600')
+ center/cover;
+}
+
+.hero-content {max-width:620px}
+
+.tag {
+ color:var(--gold);
+ letter-spacing:3px;
+ font-size:13px;
+ margin-bottom:22px;
+}
+
+.hero h1 {
+ font-size:clamp(38px,7vw,72px);
+ line-height:1.5;
+ font-weight:900;
+}
+
+.hero h1 span {color:var(--gold)}
+
+.hero p {
+ color:#d0c4b1;
+ line-height:2.5;
+ margin:18px 0 30px;
+}
+
+.btn {
+ display:inline-block;
+ background:var(--gold);
+ color:#17110a;
+ padding:14px 28px;
+ border-radius:8px;
+ font-weight:800;
+ transition:.3s;
+}
+
+.btn:hover {transform:translateY(-4px);background:#f2ca7d}
+
+section {padding:75px 7%}
+
+.section-title {text-align:center;margin-bottom:42px}
+
+.section-title small {color:var(--gold);letter-spacing:3px}
+
+.section-title h2 {font-size:30px;margin:12px 0}
+
+.section-title p {color:#a99e8d;font-size:13px}
+
+.features {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.feature {
+ background:var(--panel);
+ padding:25px;
+ border:1px solid #ffffff12;
+ border-radius:14px;
+ text-align:center;
+}
+
+.feature .icon {font-size:35px}
+.feature h3 {color:var(--gold);margin:12px 0}
+.feature p {font-size:13px;color:#aaa;line-height:2}
+
+.products {
+ background:#15120e;
+}
+
+.product-grid {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+
+.product {
+ background:var(--panel);
+ border:1px solid #ffffff12;
+ border-radius:15px;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.product:hover {
+ transform:translateY(-7px);
+ border-color:var(--gold);
+}
+
+.product img {
+ width:100%;
+ height:220px;
+ object-fit:cover;
+ display:block;
+}
+
+.product-info {padding:20px}
+
+.product-info h3 {font-size:18px}
+
+.product-info p {
+ color:#aaa;
+ font-size:12px;
+ margin:10px 0 18px;
+ line-height:2;
+}
+
+.price {
+ color:var(--gold);
+ font-size:19px;
+ font-weight:900;
+}
+
+.add {
+ width:100%;
+ margin-top:15px;
+ border:0;
+ background:var(--gold);
+ color:#17110a;
+ padding:12px;
+ border-radius:8px;
+ font-family:inherit;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.add:hover {background:#f4cb7c}
+
+.about {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center;
+}
+
+.about img {
+ width:100%;
+ border-radius:15px;
+ height:350px;
+ object-fit:cover;
+}
+
+.about h2 {font-size:30px;margin-bottom:18px}
+.about h2 span {color:var(--gold)}
+.about p {color:#b7aa98;line-height:2.5;font-size:14px}
+
+.contact {
+ background:linear-gradient(135deg,#251b10,#100e0b);
+ text-align:center;
+}
+
+.contact h2 {font-size:30px;margin-bottom:15px}
+.contact p {color:#b9aa96;line-height:2.5}
+
+.contact-box {
+ max-width:450px;
+ margin:25px auto 0;
+ background:#ffffff0b;
+ padding:25px;
+ border-radius:15px;
+ border:1px solid #ffffff15;
+}
+
+footer {
+ text-align:center;
+ padding:35px 15px;
+ color:#a99b87;
+ font-size:12px;
+ border-top:1px solid #ffffff15;
+}
+
+footer strong {color:var(--gold)}
+
+#toast {
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%) translateY(100px);
+ background:var(--gold);
+ color:#17110a;
+ padding:13px 22px;
+ border-radius:10px;
+ font-weight:bold;
+ transition:.3s;
+ z-index:99;
+}
+
+#toast.show {transform:translateX(-50%) translateY(0)}
+
+@media(max-width:750px) {
+ nav {display:none}
+ .hero {min-height:520px;padding:70px 7%}
+ .features {grid-template-columns:1fr}
+ .product-grid {grid-template-columns:1fr 1fr}
+ .about {grid-template-columns:1fr}
+ .product img {height:155px}
+}
+
+@media(max-width:420px) {
+ .product-grid {grid-template-columns:1fr}
+ .product img {height:220px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">LASHANI ☕</div>
+ <nav>
+  <a href="#home">خانه</a>
+  <a href="#products">محصولات</a>
+  <a href="#about">درباره ما</a>
+  <a href="#contact">تماس</a>
+ </nav>
+ <button class="cart" onclick="showCart()">
+  🛒 سبد خرید (<span id="count">0</span>)
+ </button>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">LUXURY COFFEE EXPERIENCE</div>
+  <h1>طعم واقعی<br><span>زندگی را بچش!</span></h1>
+  <p>
+   به دنیای قهوه خوش آمدید.
+   بهترین طعم‌ها، کیفیت عالی و تجربه‌ای متفاوت
+   برای کسانی که به خاص بودن اهمیت می‌دهند.
+  </p>
+  <a href="#products" class="btn">مشاهده محصولات ←</a>
+ </div>
+</div>
+
+<section>
+ <div class="section-title">
+  <small>WHY LASHANI?</small>
+  <h2>چرا لشنی کافی؟</h2>
+  <p>کیفیت، اصالت و لذت در هر فنجان</p>
+ </div>
+
+ <div class="features">
+  <div class="feature">
+   <div class="icon">☕</div>
+   <h3>طعم بی‌نظیر</h3>
+   <p>انتخاب دانه‌های قهوه با کیفیت برای تجربه‌ای خاص.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">🌱</div>
+   <h3>تازگی محصولات</h3>
+   <p>توجه به کیفیت و تازگی در انتخاب محصولات.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">✨</div>
+   <h3>تجربه لوکس</h3>
+   <p>یک تجربه متفاوت برای دوستداران قهوه.</p>
+  </div>
+ </div>
+</section>
+
+<section class="products" id="products">
+ <div class="section-title">
+  <small>OUR COLLECTION</small>
+  <h2>محصولات ویژه ما</h2>
+  <p>انتخاب کن، لذت ببر!</p>
+ </div>
+
+ <div class="product-grid">
+
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=700" alt="قهوه اسپرسو">
+   <div class="product-info">
+    <h3>قهوه اسپرسو</h3>
+    <p>عطر قوی و طعمی ماندگار برای شروع یک روز عالی.</p>
+    <div class="price">۴۵۰,۰۰۰ تومان</div>
+    <button class="add" onclick="addCart('قهوه اسپرسو',450000)">افزودن به سبد خرید +</button>
+   </div>
+  </div>
+
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=700" alt="قهوه عربیکا">
+   <div class="product-info">
+    <h3>قهوه عربیکا</h3>
+    <p>طعمی ملایم و عطری دلنشین برای لحظه‌های خاص.</p>
+    <div class="price">۵۸۰,۰۰۰ تومان</div>
+    <button class="add" onclick="addCart('قهوه عربیکا',580000)">افزودن به سبد خرید +</button>
+   </div>
+  </div>
+
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700" alt="قهوه لاته">
+   <div class="product-info">
+    <h3>قهوه لاته</h3>
+    <p>ترکیبی جذاب از قهوه و شیر با بافتی لطیف.</p>
+    <div class="price">۳۲۰,۰۰۰ تومان</div>
+    <button class="add" onclick="addCart('قهوه لاته',320000)">افزودن به سبد خرید +</button>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="about" id="about">
+ <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900" alt="فضای کافه">
+ <div>
+  <div class="tag">OUR STORY</div>
+  <h2>داستان <span>لشنی کافی</span></h2>
+  <p>
+   سلام! من سهیل لشنی هستم.
+   به دنیای کسب‌وکار و قهوه خوش آمدید.
+   هدف ما ساخت تجربه‌ای متفاوت از خرید محصولات
+   قهوه و معرفی طعم‌های جذاب به شماست.
+   اینجا کیفیت و رضایت مشتری اهمیت دارد.
+  </p>
+  <br>
+  <a href="#contact" class="btn">ارتباط با ما</a>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="tag">GET IN TOUCH</div>
+ <h2>با ما در ارتباط باش</h2>
+ <p>برای همکاری و اطلاع از محصولات با ما تماس بگیر.</p>
+ <div class="contact-box">
+  <h3>صاحب برند: سهیل لشنی</h3>
+  <p>مدیریت LASHANI COFFEE</p>
+  <p>راه‌های ارتباطی به‌زودی اضافه می‌شوند.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <strong>LASHANI COFFEE</strong>
+ <p>طراحی و مدیریت: سهیل لشنی</p>
+ <p>© تمامی حقوق متعلق به برند لشنی است.</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+let cart = [];
+
+function addCart(name,price) {
+ cart.push({name,price});
+ document.getElementById('count').innerText=cart.length;
+ toast(name+' به سبد خرید اضافه شد!');
+}
+
+function showCart() {
+ if(cart.length===0) {
+  toast('سبد خرید شما خالی است!');
+  return;
+ }
+
+ let total=cart.reduce((sum,item)=>sum+item.price,0);
+ let items=cart.map(item=>item.name).join('، ');
+
+ alert(
+  'محصولات سبد خرید:\n'+items+
+  '\n\nتعداد: '+cart.length+
+  '\nمبلغ کل: '+total.toLocaleString('fa-IR')+' تومان'+
+  '\n\nاین نسخه نمایشی است و پرداخت واقعی ندارد.'
+ );
+}
+
+function toast(message) {
+ let box=document.getElementById('toast');
+ box.innerText=message;
+ box.classList.add('show');
+ setTimeout(()=>box.classList.remove('show'),2500);
+}
+</script>
+
+</body>
+</html>
